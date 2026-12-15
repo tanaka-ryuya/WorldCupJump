@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_77cp566hfarz",
+  "nodesById": {
+    "n1_77cp566hfarz": {
+      "id": "n1_77cp566hfarz",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_kuy95qisz2tj"
+      ],
+      "name": "Result1st",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_kuy95qisz2tj": {
+      "id": "n1_kuy95qisz2tj",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "Result1st",
+      "visible": false,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_ubny8cy79rip"
+      ],
+      "parentId": "n1_77cp566hfarz"
+    },
+    "n1_ubny8cy79rip": {
+      "id": "n1_ubny8cy79rip",
+      "type": "image",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image1-00",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_sixo1b7vdrrk",
+      "width": 1920,
+      "height": 1080,
+      "parentId": "n1_kuy95qisz2tj"
+    }
+  },
+  "assets": {
+    "a1_sixo1b7vdrrk": {
+      "id": "a1_sixo1b7vdrrk",
+      "kind": "image",
+      "name": "Screenshot 2025-12-17 11-36-39.png",
+      "src": "img/Screenshot 2025-12-17 11-36-39.png",
+      "width": 1920,
+      "height": 1080,
+      "groupId": null,
+      "ownerId": "n1_77cp566hfarz"
+    }
+  },
+  "assetGroups": {}
+}

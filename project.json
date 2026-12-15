@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "rootId": "n1_62vg60ef2k7z",
+  "nodesById": {
+    "n1_62vg60ef2k7z": {
+      "id": "n1_62vg60ef2k7z",
+      "type": "plane",
+      "parentId": null,
+      "children": [
+        "n1_d6zkwjw0d7ug",
+        "n1_hn41ty7dqvls",
+        "n1_pacc9tddrpjr",
+        "n1_pe651hlx4ivz",
+        "n1_ttj5nvhbbwm1",
+        "n1_a0ew3cnwmxoi",
+        "n1_op050ikq9a7l",
+        "n1_n8re9zu0fznb",
+        "n1_7clxgkd1r1lf",
+        "n1_idawo8p555du",
+        "n1_mp6qhcto7zkj",
+        "n1_241wiy6n4tlb",
+        "n1_lo6306g746lk",
+        "n1_l9pz6rcfxr9t",
+        "n1_8cf402hgigmz",
+        "n1_77cp566hfarz",
+        "n1_uzbp5uf7ek1d",
+        "n1_6hw8dbchplr8",
+        "n1_scgyvxtikaa0",
+        "n1_935aynstclkc",
+        "n1_dg44riyzjf87",
+        "n1_worh3na6xww5",
+        "n1_e9jfclmjokep",
+        "n1_um4ilchkveip"
+      ],
+      "name": "Root",
+      "visible": true,
+      "locked": false,
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "blendMode": "normal",
+      "effects": []
+    }
+  },
+  "assets": {},
+  "assetGroups": {}
+}

@@ -1,0 +1,33 @@
+/* Player defaults live in @layer telop-base and the dashboard's In/Out in @layer telop-anim (<Telop>.anim.css).
+   Unlayered rules you add to this file always win over both, whatever their specificity. */
+@layer telop-base, telop-anim;
+@layer telop-base {
+    body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    svg { width: 100%; height: 100%; display: block; }
+    #player-container { opacity: 0; width: 1920px; height: 1080px; }
+    .in_animation, #player-container.in_animation { opacity: 1; }
+    .out_animation, #player-container.out_animation { opacity: 1; }
+    #player-container.in_animation .anim-target, .in_animation:not(#player-container) { animation: fadeIn 0s forwards; opacity: 1; }
+    #player-container.out_animation .anim-target, .out_animation:not(#player-container) { animation: fadeOut 0s forwards; }
+    #player-container.in_animation:not(:has(.anim-target)) { animation: fadeIn 0s forwards; opacity: 1; }
+    #player-container.out_animation:not(:has(.anim-target)) { animation: fadeOut 0s forwards; }
+    /* Invisible node guard: never display or animate invisible nodes (!important in a layer beats every unlayered rule) */
+    svg [visibility="hidden"],
+    .is-invisible,
+    .is-invisible * {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        animation: none !important;
+        transform: none !important;
+        pointer-events: none !important;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+}
+
+/* telop css */
+#player-container.in_animation .mig-root { transform-box: view-box; transform-origin: 960px 540px; animation: migSwashIn 1s ease both; }
+#player-container.out_animation .mig-root { transform-box: view-box; transform-origin: 960px 540px; animation: migSwashOut 1s ease both; }
+@keyframes migSwashIn { 0% { opacity: 0; scale: 0; } 90% { opacity: 1; scale: 0.9; } 100% { opacity: 1; scale: 1; } }
+@keyframes migSwashOut { 0% { opacity: 1; scale: 1; } 80% { opacity: 1; scale: 0.9; } 100% { opacity: 0; scale: 0; } }

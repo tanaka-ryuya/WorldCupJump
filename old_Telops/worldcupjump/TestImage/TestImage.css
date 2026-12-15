@@ -1,0 +1,57 @@
+/*This is cssfile for TestImage*/
+/* 全体のページ設定 */
+body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    top: 0;
+    left: 0;
+    background-color: transparent;
+    position: relative;
+    /* 相対位置を指定 */
+    }
+/* テロップ表示のアニメーション設定 */
+.in_animation {
+    position: fixed;
+    /* 固定位置を指定 */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: puffIn 1s ease 0s 1 normal forwards running;
+    /* アニメーションを設定 */
+    }
+/* テロップ非表示のアニメーション設定 */
+.out_animation {
+    position: fixed;
+    /* 固定位置を指定 */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: puffOut 1s ease 0s 1 normal forwards running;
+    /* アニメーションを設定 */
+    }
+@keyframes puffIn {
+    0% {
+        filter: blur(2px);
+        opacity: 0;
+        transform: scale(2);
+        transform-origin: 50% 50%
+        } to {
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1);
+        transform-origin: 50% 50%
+        }
+    }
+@keyframes puffOut {
+    0% {
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1);
+        transform-origin: 50% 50%
+        } to {
+        filter: blur(2px);
+        opacity: 0;
+        transform: scale(2);
+        transform-origin: 50% 50%
+        }
+    }

@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_scgyvxtikaa0",
+  "nodesById": {
+    "n1_scgyvxtikaa0": {
+      "id": "n1_scgyvxtikaa0",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_y2owjel5eaxx"
+      ],
+      "name": "Safety95percent",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_y2owjel5eaxx": {
+      "id": "n1_y2owjel5eaxx",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "Safety95percent",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "domClass": "mig-root",
+      "children": [
+        "n1_t571q6myfjac"
+      ],
+      "parentId": "n1_scgyvxtikaa0"
+    },
+    "n1_t571q6myfjac": {
+      "id": "n1_t571q6myfjac",
+      "type": "rect",
+      "x": 48.5,
+      "y": 27.5,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "rect3",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "width": 1822.9,
+      "height": 1024.9,
+      "style": {
+        "cornerRadius": 0,
+        "appearances": [
+          {
+            "enabled": true,
+            "fillEnabled": false,
+            "fill": "#ffffff",
+            "strokeEnabled": true,
+            "color": "#52eb29",
+            "thickness": 3,
+            "lineJoin": "round",
+            "miterLimit": 10
+          }
+        ]
+      },
+      "parentId": "n1_y2owjel5eaxx"
+    }
+  },
+  "assets": {},
+  "assetGroups": {}
+}

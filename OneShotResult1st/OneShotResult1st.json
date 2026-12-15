@@ -1,0 +1,23 @@
+{
+  "getebg": "img/CURRENT STANDING　短 色あり.png",
+  "gate_factor": "0.0",
+  "gate_title": "GATE:",
+  "flagimage": "img/AUT.png",
+  "bibid": "49",
+  "name": "M・ハマン",
+  "ranking": "10",
+  "first_distance": "139.5",
+  "first_point": "152.8",
+  "judge_pointE": "15.8",
+  "judge_pointD": "15.8",
+  "judge_pointC": "15.8",
+  "judge_pointB": "15.8",
+  "windbg": "img/CURRENT STANDING　短 色あり.png",
+  "wind_factor": "0.0",
+  "judge_pointA": "15.8",
+  "strikethroughA": "img/ビットマップ.png",
+  "strikethroughB": "img/ビットマップ.png",
+  "strikethroughC": "img/ビットマップ.png",
+  "strikethroughD": "img/ビットマップ.png",
+  "strikethroughE": "img/ビットマップ.png"
+}

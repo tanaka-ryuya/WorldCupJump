@@ -1,0 +1,16 @@
+/*This is cssfile for Ranking2nd*/
+
+/* 全体のページ設定 */
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  position: relative;
+  /* 相対位置を指定 */
+}
+

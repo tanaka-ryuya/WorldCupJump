@@ -1,0 +1,5 @@
+# telopkit の作業ファイル (自動生成)
+.telopkit/tmp/
+.telopkit/preview/
+.telopkit/backup/
+node_modules/

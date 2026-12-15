@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_hn41ty7dqvls",
+  "nodesById": {
+    "n1_hn41ty7dqvls": {
+      "id": "n1_hn41ty7dqvls",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_ktiwtut4j6tw"
+      ],
+      "name": "KanteVelosity",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_ktiwtut4j6tw": {
+      "id": "n1_ktiwtut4j6tw",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "KanteVelosity",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_n3ph3xzvak8w",
+        "n1_y4ewikll7xta",
+        "n1_0lpury43qxvh"
+      ],
+      "parentId": "n1_hn41ty7dqvls"
+    },
+    "n1_n3ph3xzvak8w": {
+      "id": "n1_n3ph3xzvak8w",
+      "type": "image",
+      "x": 48.5,
+      "y": 958.5,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image1-5",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_spegv5fytzep",
+      "width": 388,
+      "height": 62,
+      "parentId": "n1_ktiwtut4j6tw"
+    },
+    "n1_y4ewikll7xta": {
+      "id": "n1_y4ewikll7xta",
+      "type": "text",
+      "x": 249.7,
+      "y": 960,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "kilometer",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "text": "km/h",
+      "width": 122,
+      "height": 60.9,
+      "padding": 0,
+      "align": "left",
+      "verticalAlign": "top",
+      "fitMode": "none",
+      "style": {
+        "fontFamily": "Noto Sans JP",
+        "fontSize": 42,
+        "fontWeight": "bold",
+        "appearances": [
+          {
+            "enabled": true,
+            "fillEnabled": true,
+            "fill": "#000000c7",
+            "strokeEnabled": true,
+            "color": "#000000c7",
+            "thickness": 0.189,
+            "lineJoin": "round",
+            "miterLimit": 10
+          }
+        ]
+      },
+      "parentId": "n1_ktiwtut4j6tw"
+    },
+    "n1_0lpury43qxvh": {
+      "id": "n1_0lpury43qxvh",
+      "type": "text",
+      "x": 128.7,
+      "y": 960.7,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "kante_velosity",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "text": "139.5",
+      "keyexp": "kante_velosity",
+      "width": 195.6,
+      "height": 60.9,
+      "padding": 0,
+      "align": "left",
+      "verticalAlign": "top",
+      "fitMode": "shrink_x",
+      "style": {
+        "fontFamily": "Noto Sans JP",
+        "fontSize": 42,
+        "fontWeight": "bold",
+        "appearances": [
+          {
+            "enabled": true,
+            "fillEnabled": true,
+            "fill": "#000000c7",
+            "strokeEnabled": true,
+            "color": "#000000c7",
+            "thickness": 0.189,
+            "lineJoin": "round",
+            "miterLimit": 10
+          }
+        ]
+      },
+      "parentId": "n1_ktiwtut4j6tw"
+    }
+  },
+  "assets": {
+    "a1_spegv5fytzep": {
+      "id": "a1_spegv5fytzep",
+      "kind": "image",
+      "name": "CURRENT STANDING　短.png",
+      "src": "img/CURRENT STANDING　短.png",
+      "width": 663,
+      "height": 62,
+      "groupId": null,
+      "ownerId": "n1_hn41ty7dqvls"
+    }
+  },
+  "assetGroups": {}
+}

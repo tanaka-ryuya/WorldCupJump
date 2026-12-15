@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_e9jfclmjokep",
+  "nodesById": {
+    "n1_e9jfclmjokep": {
+      "id": "n1_e9jfclmjokep",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_x6up6simkv9n"
+      ],
+      "name": "WCJUMPImage",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_x6up6simkv9n": {
+      "id": "n1_x6up6simkv9n",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "WCJUMPImage",
+      "visible": false,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_9dqx3oaj4zdn"
+      ],
+      "parentId": "n1_e9jfclmjokep"
+    },
+    "n1_9dqx3oaj4zdn": {
+      "id": "n1_9dqx3oaj4zdn",
+      "type": "image",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image1-379",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_6mmqkh4zrr28",
+      "width": 1920,
+      "height": 1080,
+      "keyexp": "imageadress",
+      "parentId": "n1_x6up6simkv9n"
+    }
+  },
+  "assets": {
+    "a1_6mmqkh4zrr28": {
+      "id": "a1_6mmqkh4zrr28",
+      "kind": "image",
+      "name": "Screenshot 2025-12-04 14-52-03.png",
+      "src": "img/Screenshot 2025-12-04 14-52-03.png",
+      "width": 1920,
+      "height": 1080,
+      "groupId": null,
+      "ownerId": "n1_e9jfclmjokep"
+    }
+  },
+  "assetGroups": {}
+}

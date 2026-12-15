@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_op050ikq9a7l",
+  "nodesById": {
+    "n1_op050ikq9a7l": {
+      "id": "n1_op050ikq9a7l",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_4yej4entct68"
+      ],
+      "name": "Oneshot2ndLast",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_4yej4entct68": {
+      "id": "n1_4yej4entct68",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "Oneshot2ndLast",
+      "visible": false,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_6ikvqb9bdva0"
+      ],
+      "parentId": "n1_op050ikq9a7l"
+    },
+    "n1_6ikvqb9bdva0": {
+      "id": "n1_6ikvqb9bdva0",
+      "type": "image",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image19",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_67i8rde9a25e",
+      "width": 1920,
+      "height": 1080,
+      "parentId": "n1_4yej4entct68"
+    }
+  },
+  "assets": {
+    "a1_67i8rde9a25e": {
+      "id": "a1_67i8rde9a25e",
+      "kind": "image",
+      "name": "Screenshot 2025-12-17 11-42-00.png",
+      "src": "img/Screenshot 2025-12-17 11-42-00.png",
+      "width": 1920,
+      "height": 1080,
+      "groupId": null,
+      "ownerId": "n1_op050ikq9a7l"
+    }
+  },
+  "assetGroups": {}
+}

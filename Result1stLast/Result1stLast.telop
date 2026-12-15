@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_uzbp5uf7ek1d",
+  "nodesById": {
+    "n1_uzbp5uf7ek1d": {
+      "id": "n1_uzbp5uf7ek1d",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_yvc36przejhv"
+      ],
+      "name": "Result1stLast",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_yvc36przejhv": {
+      "id": "n1_yvc36przejhv",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "Result1stLast",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_jdntx2nxpwkf"
+      ],
+      "parentId": "n1_uzbp5uf7ek1d"
+    },
+    "n1_jdntx2nxpwkf": {
+      "id": "n1_jdntx2nxpwkf",
+      "type": "image",
+      "x": 0.1,
+      "y": 0.1,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image1-233",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_kqp6s4q78gbl",
+      "width": 1920,
+      "height": 1080,
+      "parentId": "n1_yvc36przejhv"
+    }
+  },
+  "assets": {
+    "a1_kqp6s4q78gbl": {
+      "id": "a1_kqp6s4q78gbl",
+      "kind": "image",
+      "name": "リザルト一回目ラスト.png",
+      "src": "img/リザルト一回目ラスト.png",
+      "width": 1920,
+      "height": 1080,
+      "groupId": null,
+      "ownerId": "n1_uzbp5uf7ek1d"
+    }
+  },
+  "assetGroups": {}
+}

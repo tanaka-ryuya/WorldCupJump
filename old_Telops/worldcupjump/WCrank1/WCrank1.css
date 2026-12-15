@@ -1,0 +1,54 @@
+/*This is cssfile for WCrank1*/
+
+/* 全体のページ設定 */
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  position: relative;
+  /* 相対位置を指定 */
+}
+
+/* テロップ表示のアニメーション設定 */
+
+.in_animation {
+  position: fixed;
+  /* 固定位置を指定 */
+  transform-box:fill-box;
+  transform-origin:50% 50%;
+  animation: fadeIn 0s ease 0s 1 normal forwards running;
+  /* アニメーションを設定 */
+}
+
+
+/* テロップ非表示のアニメーション設定 */
+
+.out_animation {
+  position: fixed;
+  /* 固定位置を指定 */
+  transform-box:fill-box;
+  transform-origin:50% 50%;
+  animation: fadeOut 0s ease 0s 1 normal forwards running;
+  /* アニメーションを設定 */
+}
+                
+@keyframes fadeOut {
+    0% {
+        opacity: 1
+        } to {
+        opacity: 0
+        }
+    }
+@keyframes fadeIn {
+    0% {
+        opacity: 0
+        } to {
+        opacity: 1
+        }
+    }
+

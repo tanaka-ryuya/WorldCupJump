@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "WorldCupJump",
+    "version": 1,
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    },
+    "creator": "TelopEditor"
+  },
+  "rootId": "n1_935aynstclkc",
+  "nodesById": {
+    "n1_935aynstclkc": {
+      "id": "n1_935aynstclkc",
+      "type": "telop",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "children": [
+        "n1_efdrxt1nxijr"
+      ],
+      "name": "TestImage",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "parentId": "n1_62vg60ef2k7z"
+    },
+    "n1_efdrxt1nxijr": {
+      "id": "n1_efdrxt1nxijr",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "TestImage",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "children": [
+        "n1_sb7ub0l2b82m"
+      ],
+      "parentId": "n1_935aynstclkc"
+    },
+    "n1_sb7ub0l2b82m": {
+      "id": "n1_sb7ub0l2b82m",
+      "type": "image",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "pivotX": 0,
+      "pivotY": 0,
+      "skewX": 0,
+      "skewY": 0,
+      "opacity": 1,
+      "name": "image1-67",
+      "visible": true,
+      "locked": false,
+      "blendMode": "normal",
+      "effects": [],
+      "assetId": "a1_m3k9jvp9plon",
+      "width": 1920,
+      "height": 1080,
+      "parentId": "n1_efdrxt1nxijr"
+    }
+  },
+  "assets": {
+    "a1_m3k9jvp9plon": {
+      "id": "a1_m3k9jvp9plon",
+      "kind": "image",
+      "name": "STV169.png",
+      "src": "img/STV169.png",
+      "width": 1920,
+      "height": 1080,
+      "groupId": null,
+      "ownerId": "n1_935aynstclkc"
+    }
+  },
+  "assetGroups": {}
+}
