@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "in": [
+    {
+      "effect": "slide",
+      "dir": "right",
+      "distance": 60,
+      "duration": 0.4,
+      "target": "telop"
+    }
+  ],
+  "out": [
+    {
+      "effect": "slide",
+      "dir": "right",
+      "distance": 60,
+      "duration": 0.3,
+      "target": "telop"
+    }
+  ]
+}

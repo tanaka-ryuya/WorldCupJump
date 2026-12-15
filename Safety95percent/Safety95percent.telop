@@ -8,10 +8,10 @@
     },
     "creator": "TelopEditor"
   },
-  "rootId": "n1_scgyvxtikaa0",
+  "rootId": "n1_y6ozfsbytea7",
   "nodesById": {
-    "n1_scgyvxtikaa0": {
-      "id": "n1_scgyvxtikaa0",
+    "n1_y6ozfsbytea7": {
+      "id": "n1_y6ozfsbytea7",
       "type": "telop",
       "x": 0,
       "y": 0,
@@ -24,17 +24,17 @@
       "skewY": 0,
       "opacity": 1,
       "children": [
-        "n1_y2owjel5eaxx"
+        "n1_7p0suardu11u"
       ],
       "name": "Safety95percent",
       "visible": true,
       "locked": false,
       "blendMode": "normal",
       "effects": [],
-      "parentId": "n1_62vg60ef2k7z"
+      "parentId": "n1_mhmryh4y22b7"
     },
-    "n1_y2owjel5eaxx": {
-      "id": "n1_y2owjel5eaxx",
+    "n1_7p0suardu11u": {
+      "id": "n1_7p0suardu11u",
       "type": "group",
       "x": 0,
       "y": 0,
@@ -53,12 +53,12 @@
       "effects": [],
       "domClass": "mig-root",
       "children": [
-        "n1_t571q6myfjac"
+        "n1_l0hubsnamg8q"
       ],
-      "parentId": "n1_scgyvxtikaa0"
+      "parentId": "n1_y6ozfsbytea7"
     },
-    "n1_t571q6myfjac": {
-      "id": "n1_t571q6myfjac",
+    "n1_l0hubsnamg8q": {
+      "id": "n1_l0hubsnamg8q",
       "type": "rect",
       "x": 48.5,
       "y": 27.5,
@@ -92,7 +92,7 @@
           }
         ]
       },
-      "parentId": "n1_y2owjel5eaxx"
+      "parentId": "n1_7p0suardu11u"
     }
   },
   "assets": {},

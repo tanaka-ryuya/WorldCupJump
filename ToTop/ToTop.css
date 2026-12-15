@@ -27,18 +27,28 @@
 }
 
 /* telop css */
-#player-container.in_animation .mig-root { transform-box: view-box; transform-origin: 1800px 170px; animation: migTwisterInUp 0.3s ease both; }
-#player-container.out_animation .mig-root { transform-box: view-box; transform-origin: 1860px 210px; animation: migSpaceOutRight 0.3s ease both; }
-@keyframes migTwisterInUp {
-  0%   { opacity: 0; scale: 0; rotate: 360deg; translate: 0 60px; }
-  30%  { opacity: 0.3; scale: 0; rotate: 360deg; translate: 0 60px; }
-  100% { opacity: 1; scale: 1; rotate: 0deg; translate: 0 0; }
+/* @param --wind-speed number 0.2..4 step 0.1 風の筋の速さ */
+/* @param --jump-bob-speed number 0.1..4 step 0.1 ジャンパーのゆれの速さ */
+:root { --wind-speed: 1; --jump-bob-speed: 1; }
+#player-container .wind-rtl .ws { animation: windRtl calc(1.6s / var(--wind-speed)) linear infinite; }
+#player-container .wind-ltr .ws { animation: windLtr calc(1.6s / var(--wind-speed)) linear infinite; }
+#player-container .ws1 { animation-duration: calc(1.60s / var(--wind-speed)) !important; animation-delay: calc(0.00s / var(--wind-speed)) !important; }
+#player-container .ws2 { animation-duration: calc(1.36s / var(--wind-speed)) !important; animation-delay: calc(-0.75s / var(--wind-speed)) !important; }
+#player-container .ws3 { animation-duration: calc(1.76s / var(--wind-speed)) !important; animation-delay: calc(-0.44s / var(--wind-speed)) !important; }
+#player-container .ws4 { animation-duration: calc(1.44s / var(--wind-speed)) !important; animation-delay: calc(-1.15s / var(--wind-speed)) !important; }
+#player-container .ws5 { animation-duration: calc(1.68s / var(--wind-speed)) !important; animation-delay: calc(-0.67s / var(--wind-speed)) !important; }
+#player-container .ws6 { animation-duration: calc(1.28s / var(--wind-speed)) !important; animation-delay: calc(-0.13s / var(--wind-speed)) !important; }
+@keyframes windRtl {
+  0%   { translate: 260px 0; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { translate: -260px 0; opacity: 0; }
 }
-@keyframes migSpaceOutRight {
-  0%   { opacity: 1; scale: 1; translate: 0 0; }
-  100% { opacity: 0; scale: 0.2; translate: 400px 0; }
+@keyframes windLtr {
+  0%   { translate: -260px 0; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { translate: 260px 0; opacity: 0; }
 }
-/* @param --jump-bob-speed number 0.1..4 step 0.1 ジャンプ画像の上下ゆれ速度 */
-:root { --jump-bob-speed: 1; }
-#player-container .mig-bob { animation: migBob calc(2.1s / var(--jump-bob-speed)) ease-in-out infinite; }
-@keyframes migBob { 0%,100% { translate: 0 -5.6px; } 50% { translate: 0 5.6px; } }
+#player-container .jump-bob { animation: jumpBob calc(2.1s / var(--jump-bob-speed)) ease-in-out infinite; }
+@keyframes jumpBob { 0%, 100% { translate: 0 -5.6px; } 50% { translate: 0 5.6px; } }

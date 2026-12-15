@@ -8,10 +8,10 @@
     },
     "creator": "TelopEditor"
   },
-  "rootId": "n1_hn41ty7dqvls",
+  "rootId": "n1_dr6fks8s11e2",
   "nodesById": {
-    "n1_hn41ty7dqvls": {
-      "id": "n1_hn41ty7dqvls",
+    "n1_dr6fks8s11e2": {
+      "id": "n1_dr6fks8s11e2",
       "type": "telop",
       "x": 0,
       "y": 0,
@@ -24,17 +24,17 @@
       "skewY": 0,
       "opacity": 1,
       "children": [
-        "n1_ktiwtut4j6tw"
+        "n1_hbje200wcqle"
       ],
       "name": "KanteVelosity",
       "visible": true,
       "locked": false,
       "blendMode": "normal",
       "effects": [],
-      "parentId": "n1_62vg60ef2k7z"
+      "parentId": "n1_mhmryh4y22b7"
     },
-    "n1_ktiwtut4j6tw": {
-      "id": "n1_ktiwtut4j6tw",
+    "n1_hbje200wcqle": {
+      "id": "n1_hbje200wcqle",
       "type": "group",
       "x": 0,
       "y": 0,
@@ -52,14 +52,14 @@
       "blendMode": "normal",
       "effects": [],
       "children": [
-        "n1_n3ph3xzvak8w",
-        "n1_y4ewikll7xta",
-        "n1_0lpury43qxvh"
+        "n1_o5iu5d96iops",
+        "n1_7itikrdbdujs",
+        "n1_5tjh9djmwl5y"
       ],
-      "parentId": "n1_hn41ty7dqvls"
+      "parentId": "n1_dr6fks8s11e2"
     },
-    "n1_n3ph3xzvak8w": {
-      "id": "n1_n3ph3xzvak8w",
+    "n1_o5iu5d96iops": {
+      "id": "n1_o5iu5d96iops",
       "type": "image",
       "x": 48.5,
       "y": 958.5,
@@ -76,13 +76,13 @@
       "locked": false,
       "blendMode": "normal",
       "effects": [],
-      "assetId": "a1_spegv5fytzep",
+      "assetId": "a1_c7h999vrhldx",
       "width": 388,
       "height": 62,
-      "parentId": "n1_ktiwtut4j6tw"
+      "parentId": "n1_hbje200wcqle"
     },
-    "n1_y4ewikll7xta": {
-      "id": "n1_y4ewikll7xta",
+    "n1_7itikrdbdujs": {
+      "id": "n1_7itikrdbdujs",
       "type": "text",
       "x": 249.7,
       "y": 960,
@@ -123,10 +123,10 @@
           }
         ]
       },
-      "parentId": "n1_ktiwtut4j6tw"
+      "parentId": "n1_hbje200wcqle"
     },
-    "n1_0lpury43qxvh": {
-      "id": "n1_0lpury43qxvh",
+    "n1_5tjh9djmwl5y": {
+      "id": "n1_5tjh9djmwl5y",
       "type": "text",
       "x": 128.7,
       "y": 960.7,
@@ -168,19 +168,19 @@
           }
         ]
       },
-      "parentId": "n1_ktiwtut4j6tw"
+      "parentId": "n1_hbje200wcqle"
     }
   },
   "assets": {
-    "a1_spegv5fytzep": {
-      "id": "a1_spegv5fytzep",
+    "a1_c7h999vrhldx": {
+      "id": "a1_c7h999vrhldx",
       "kind": "image",
       "name": "CURRENT STANDING　短.png",
       "src": "img/CURRENT STANDING　短.png",
       "width": 663,
       "height": 62,
       "groupId": null,
-      "ownerId": "n1_hn41ty7dqvls"
+      "ownerId": "n1_dr6fks8s11e2"
     }
   },
   "assetGroups": {}

@@ -2896,6 +2896,9 @@
               console.error(`[ProjectLoader] Failed to decode TGA asset: ${relPath}`, e);
             }
           }
+          if (!blob.type && rawFileName.toLowerCase().endsWith(".svg")) {
+            blob = new Blob([blob], { type: "image/svg+xml" });
+          }
           const relPathInTelop = parts.slice(1).join("/");
           const filename = rawFileName.normalize("NFC").toLowerCase();
           const matchKeyPath = (ownerId || "global") + ":" + relPathInTelop.normalize("NFC").toLowerCase();
@@ -3081,7 +3084,10 @@
         if (!ownerId) continue;
         const promise = (async () => {
           try {
-            const blob = await fileEntry.async("blob");
+            let blob = await fileEntry.async("blob");
+            if (!blob.type && fileEntry.name.toLowerCase().endsWith(".svg")) {
+              blob = new Blob([blob], { type: "image/svg+xml" });
+            }
             const relPathInTelop = parts.slice(1).join("/");
             const matchKey = (ownerId || "global") + ":" + relPathInTelop.toLowerCase();
             let assetId = pathtoIdMap.get(matchKey);

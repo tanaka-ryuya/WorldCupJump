@@ -16,6 +16,15 @@ const SPECS = path.join(PROJECT, ".telopkit", "specs");
 const K = 1920 / 508;
 const BASELINE = 0.93; // Noto Sans JP: 箱の上端からベースラインまで (em)。プレイヤーで実測
 
+// 手で作り直したテロップ (specs を再生成しても上書きしない)
+const HAND_MADE = ["Ranking1st", "Ranking2nd", "Top3", "OneShotResult1st", "OneShotResult2nd", "ToTop"];
+// 参考スクショだけのテロップ: 個別には作らず「参考スクショ」1つにまとめる
+const REFERENCE = ["minirank", "OneShot1stImage", "Oneshot1stLast", "Oneshot1stLastImage", "Oneshot2ndLast",
+  "OneShotStart2ndImage", "Result1st", "Result1stLast", "Result2nd", "WCrank1", "WCJUMPImage"];
+const REFERENCE_TELOP = "参考スクショ";
+// 旧データで非表示だったものは表示にする。ただしデータの受け皿で、表示すると文字が出てしまうものは除く
+const KEEP_HIDDEN = { OneShotStart1st: ["text11"], OneShotStart2nd: ["text12"] };
+
 // ---------- 旧 JS の独自ロジックを置き換えるルール ----------
 // showIf: 旧 JS が display を切り替えていた要素 (id)
 const SHOW_IF = {
@@ -23,32 +32,11 @@ const SHOW_IF = {
   OneShotStart1stFace: { g23: { key: "comment", op: "not_empty" } },
   OneShotStart2nd: {},
   OneShotStart2ndFace: {},
-  ToTop: {
-    mask1: { key: "wind", op: "gte", value: "0" },
-    mask2: { key: "wind", op: "lte", value: "0" },
-  },
 };
 // 旧 JS で offset キーが "offset" のとき全体を 46px 下げていたテロップ
 const OFFSET_TELOPS = ["OneShotStart1st", "OneShotStart2nd"];
 // 旧 CSS の In/Out (0s 以外のもの)
 const CSS_ANIM = {
-  ToTop: { cls: "mig-root", css: `
-#player-container.in_animation .mig-root { transform-box: view-box; transform-origin: 1800px 170px; animation: migTwisterInUp 0.3s ease both; }
-#player-container.out_animation .mig-root { transform-box: view-box; transform-origin: 1860px 210px; animation: migSpaceOutRight 0.3s ease both; }
-@keyframes migTwisterInUp {
-  0%   { opacity: 0; scale: 0; rotate: 360deg; translate: 0 60px; }
-  30%  { opacity: 0.3; scale: 0; rotate: 360deg; translate: 0 60px; }
-  100% { opacity: 1; scale: 1; rotate: 0deg; translate: 0 0; }
-}
-@keyframes migSpaceOutRight {
-  0%   { opacity: 1; scale: 1; translate: 0 0; }
-  100% { opacity: 0; scale: 0.2; translate: 400px 0; }
-}
-/* @param --jump-bob-speed number 0.1..4 step 0.1 ジャンプ画像の上下ゆれ速度 */
-:root { --jump-bob-speed: 1; }
-#player-container .mig-bob { animation: migBob calc(2.1s / var(--jump-bob-speed)) ease-in-out infinite; }
-@keyframes migBob { 0%,100% { translate: 0 -5.6px; } 50% { translate: 0 5.6px; } }
-` },
   Safety95percent: { cls: "mig-root", css: `
 #player-container.in_animation .mig-root { transform-box: view-box; transform-origin: 960px 540px; animation: migSwashIn 1s ease both; }
 #player-container.out_animation .mig-root { transform-box: view-box; transform-origin: 960px 540px; animation: migSwashOut 1s ease both; }
@@ -60,9 +48,8 @@ const CSS_ANIM = {
 const SAMPLES = {
   OneShotStart1st: [{ comment: "", offset: "" }],
   OneShotStart1stFace: [{ comment: "" }],
-  ToTop: [{ wind: "-2.0" }],
 };
-const EXTRA_CLASS = { ToTop: { "image1-7": "mig-bob" } };
+const EXTRA_CLASS = {};
 
 // ---------- XML ----------
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -156,7 +143,7 @@ function convert(name) {
   const nameOf = (el) => el.attrs["inkscape:label"] || el.attrs.id;
   const common = (el, st) => {
     const o = { name: nameOf(el) };
-    if (st.display === "none") o.visible = false;
+    if (st.display === "none" && (KEEP_HIDDEN[name] || []).includes(el.attrs.id)) o.visible = false;
     const op = st.opacity !== undefined ? +st.opacity : el.attrs.opacity !== undefined ? +el.attrs.opacity : 1;
     if (op < 1) o.opacity = r3(op);
     if (showIf[el.attrs.id]) o.showIf = showIf[el.attrs.id];
@@ -194,7 +181,7 @@ function convert(name) {
     const [gx2] = apply(M, ...apply(GT, +own.attrs.x2, +own.attrs.y2));
     // 横方向グラデーションのみ (旧データはすべて水平)
     const conv = stops.map(([o, c]) => [r3(Math.max(0, Math.min(1, (gx1 + o * (gx2 - gx1) - rx) / rw))), c]);
-    return { angle: 90, stops: conv };
+    return { angle: 0, stops: conv }; // telopkit: angle 0 = 左→右
   }
 
   function rectNode(el, M, st) {
@@ -295,7 +282,6 @@ function convert(name) {
   let children = convertChildren(layer, mul(M0, parseTransform(layer.attrs.transform)), {});
   const anim = CSS_ANIM[name];
   const rootGroup = { type: "group", name: nameOf(layer), children };
-  if (lst.display === "none") rootGroup.visible = false; // 旧データでレイヤーごと非表示
   if (anim) rootGroup.class = anim.cls;
   let top = rootGroup;
   if (OFFSET_TELOPS.includes(name)) {
@@ -317,12 +303,69 @@ function convert(name) {
   return { telop, warn, oldJson };
 }
 
+// ---------- 参考スクショ (まとめ) ----------
+// PNG / JPEG の縦横 (依存なしで読む)
+function imageSize(file) {
+  const b = fs.readFileSync(file);
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + len;
+  }
+  return null;
+}
+const isFullScreen = (file) => { const s = imageSize(file); return !!s && s[0] >= 1280 && Math.abs(s[0] / s[1] - 16 / 9) < 0.05; };
+function writeReferenceSpec() {
+  const assetDir = path.join(SPECS, "assets", REFERENCE_TELOP, "img");
+  fs.rmSync(path.dirname(assetDir), { recursive: true, force: true });
+  fs.mkdirSync(assetDir, { recursive: true });
+  const seen = new Map(); // 中身 -> 保存名
+  const usedNames = new Set();
+  const groups = [];
+  let keyed = null;
+  for (const name of REFERENCE) {
+    const dir = path.join(OLD, name, "img");
+    const svg = fs.readFileSync(path.join(OLD, name, name + ".svg"), "utf8");
+    const used = [...svg.matchAll(/xlink:href="img\/([^"]+)"/g)].map((m) => m[1]);
+    // 実際に使われていた画像を先に、フォルダの残りを後に
+    // 部品画像 (帯やパーツ) は除き、16:9 の全画面画像だけ
+    const files = [...new Set([...used, ...fs.readdirSync(dir).filter((f) => /\.(png|jpe?g)$/i.test(f) && isFullScreen(path.join(dir, f)))])];
+    const kids = [];
+    for (const f of files) {
+      const buf = fs.readFileSync(path.join(dir, f));
+      const sig = buf.length + ":" + buf.subarray(0, 4096).toString("base64") + buf.subarray(-4096).toString("base64");
+      let saved = seen.get(sig);
+      if (!saved) {
+        saved = f;
+        for (let n = 2; usedNames.has(saved); n++) saved = f.replace(/(\.\w+)$/, `_${n}$1`);
+        usedNames.add(saved);
+        fs.copyFileSync(path.join(dir, f), path.join(assetDir, saved));
+        seen.set(sig, saved);
+      } else if (kids.some((k) => k.src.endsWith("/" + saved))) continue;
+      kids.push({ type: "image", name: f.replace(/\.\w+$/, ""), src: `assets/${REFERENCE_TELOP}/img/${saved}`, x: 0, y: 0, w: 1920, h: 1080 });
+      if (name === "WCJUMPImage" && f === used[0] && !keyed)
+        keyed = { type: "image", name: "WCJUMPImage（キーで切替）", key: "imageadress", src: `assets/${REFERENCE_TELOP}/img/${saved}`, x: 0, y: 0, w: 1920, h: 1080 };
+    }
+    groups.push({ type: "group", name, children: kids });
+  }
+  if (keyed) groups.push({ type: "group", name: "WCJUMPImage（キーで切替）", children: [keyed] });
+  const spec = `// 旧テロップの参考スクショ (${REFERENCE.join(", ")}) を1つにまとめたもの。migrate_to_telopkit.mjs で生成\n` +
+    `// 元のテロップごとにグループ。WCJUMPImage の imageadress キーで画像を切り替える機能は最後のグループに残した\n` +
+    `export default ${JSON.stringify({ telops: [{ name: REFERENCE_TELOP, children: groups }] }, null, 2)};\n`;
+  fs.writeFileSync(path.join(SPECS, REFERENCE_TELOP + ".mjs"), spec);
+  console.log(REFERENCE_TELOP, groups.map((g) => `${g.name}:${g.children.length}`).join(" "), `files:${usedNames.size}`);
+}
+
 // ---------- main ----------
 const cmd = process.argv[2];
 const names = fs.readdirSync(OLD).filter((d) => fs.existsSync(path.join(OLD, d, d + ".svg")));
 if (cmd === "specs") {
   fs.mkdirSync(SPECS, { recursive: true });
   for (const name of names) {
+    if (HAND_MADE.includes(name)) { console.log(name, "(hand-made spec, skipped)"); continue; }
+    if (REFERENCE.includes(name)) continue;
     const { telop, warn, oldJson } = convert(name);
     const spec = `// 旧テロップ old_Telops/worldcupjump/${name} から migrate_to_telopkit.mjs で生成\n` +
       `export default ${JSON.stringify({ telops: [telop], ...(SAMPLES[name] ? { samples: { [name]: SAMPLES[name] } } : {}) }, null, 2)};\n`;
@@ -330,6 +373,7 @@ if (cmd === "specs") {
     fs.writeFileSync(path.join(SPECS, "assets", name, "_old_sample.json"), JSON.stringify(oldJson, null, 2));
     console.log(name, warn.length ? warn : "");
   }
+  writeReferenceSpec();
 } else if (cmd === "libs") {
   let n = 0;
   for (const name of names) {
